@@ -49,12 +49,12 @@ private fun BrewRatioApp() {
     var ratio by remember { mutableStateOf(12.0) }
     var customRatioText by remember { mutableStateOf("") }
     var targetText by remember { mutableStateOf("16") }
-    var retentionText by remember { mutableStateOf("2.0") }
+    var retentionText by remember { mutableStateOf("1.6") }
     var reverseMode by remember { mutableStateOf(false) }
     var customMode by remember { mutableStateOf(false) }
 
     val coffee = coffeeText.toDoubleOrNull()?.takeIf { it > 0.0 }
-    val retention = retentionText.toDoubleOrNull()?.takeIf { it >= 0.0 } ?: 2.0
+    val retention = retentionText.toDoubleOrNull()?.takeIf { it >= 0.0 } ?: 1.6
     val selectedRatio = if (customMode) customRatioText.toDoubleOrNull()?.takeIf { it > 0.0 } else ratio
     val target = targetText.toDoubleOrNull()?.takeIf { it > 0.0 }
     val result = if (coffee != null && selectedRatio != null) runCatching {
@@ -87,8 +87,7 @@ private fun BrewRatioApp() {
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     SectionLabel(if (reverseMode) "TARGET FINISHED COFFEE" else "COFFEE BEANS")
-                    if (!reverseMode) NumberField(coffeeText, { coffeeText = it }, "grams")
-                    else NumberField(targetText, { targetText = it }, "US fl oz")
+                    if (!reverseMode) NumberField(coffeeText, { coffeeText = it }, "grams") else NumberField(targetText, { targetText = it }, "US fl oz")
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     SectionLabel("COFFEE-TO-WATER RATIO")
@@ -135,7 +134,7 @@ private fun BrewRatioApp() {
                     SectionLabel("BREW CALIBRATION")
                     Text("Estimated water held by grounds", fontSize = 13.sp)
                     NumberField(retentionText, { retentionText = it }, "g water / g coffee")
-                    Text("Starts at 2.0 g/g. This is an estimate, not a fixed Chemex constant. Adjust after measuring your own brew.",
+                    Text("Starts at 1.6 g/g, based on a measured Chemex brew. This is a personal estimate, not a universal constant. Adjust as you collect more results.",
                         color = Mid, fontSize = 12.sp, lineHeight = 17.sp)
                 }
                 Text("Offline · Made for the morning ritual", Modifier.fillMaxWidth(), color = Mid, fontSize = 11.sp, textAlign = TextAlign.Center)

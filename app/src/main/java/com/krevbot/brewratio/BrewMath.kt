@@ -8,6 +8,7 @@ import kotlin.math.roundToInt
  */
 object BrewMath {
     const val GRAMS_PER_US_FL_OZ = 29.5735295625
+    const val DEFAULT_RETENTION_GRAMS_PER_GRAM = 1.6
 
     data class BrewResult(
         val coffeeGrams: Double,
@@ -18,7 +19,11 @@ object BrewMath {
         val beverageOunces: Double
     )
 
-    fun calculate(coffeeGrams: Double, ratio: Double, retentionGramsPerGram: Double = 2.0): BrewResult {
+    fun calculate(
+        coffeeGrams: Double,
+        ratio: Double,
+        retentionGramsPerGram: Double = DEFAULT_RETENTION_GRAMS_PER_GRAM
+    ): BrewResult {
         require(coffeeGrams > 0.0) { "Coffee weight must be greater than zero." }
         require(ratio > 0.0) { "Ratio must be greater than zero." }
         require(retentionGramsPerGram >= 0.0) { "Retention cannot be negative." }
@@ -28,7 +33,11 @@ object BrewMath {
         return BrewResult(coffeeGrams, ratio, water, retained, beverage, beverage / GRAMS_PER_US_FL_OZ)
     }
 
-    fun coffeeForTargetBeverage(targetOunces: Double, ratio: Double, retentionGramsPerGram: Double = 2.0): Double {
+    fun coffeeForTargetBeverage(
+        targetOunces: Double,
+        ratio: Double,
+        retentionGramsPerGram: Double = DEFAULT_RETENTION_GRAMS_PER_GRAM
+    ): Double {
         require(targetOunces > 0.0) { "Target volume must be greater than zero." }
         require(ratio > retentionGramsPerGram) { "Ratio must exceed the water-retention estimate." }
         return targetOunces * GRAMS_PER_US_FL_OZ / (ratio - retentionGramsPerGram)

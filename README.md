@@ -19,7 +19,7 @@ For coffee dose C, ratio R, and retention estimate K grams water per gram coffee
 - Estimated beverage (g) = max(0, water input − retained water)
 - Estimated US fl oz = beverage grams ÷ 29.5735
 
-The default retention of 2.0 g/g is only an initial estimate. Actual output depends on coffee, grind, filter, pouring, and brewer. Calibrate it against measured results rather than treating it as a Chemex constant.
+The default retention is now 1.6 g/g, based on an initial measured Chemex brew (52 g coffee, 729 g water poured, 648 g beverage measured). This is a personal starting estimate, not a universal Chemex constant. Actual output depends on coffee, grind, filter, pouring, and brewer. Continue calibrating it against measured results.
 
 ## Build
 Open in Android Studio or run:

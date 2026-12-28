@@ -20,7 +20,7 @@ class BrewMathTest {
     }
 
     @Test fun ratioPresetsChangeWaterAndYield() {
-        assertEquals(432.0, BrewMath.calculate(30.0, 14.0).waterGrams, 0.0001)
+        assertEquals(420.0, BrewMath.calculate(30.0, 14.0).waterGrams, 0.0001)
         assertEquals(480.0, BrewMath.calculate(30.0, 16.0).waterGrams, 0.0001)
     }
 
